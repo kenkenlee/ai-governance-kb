@@ -832,6 +832,8 @@ export default function KBv2() {
   const [selMod, setSelMod] = useState<string | null>(null);
   const [selRem, setSelRem] = useState<string | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
+  const [jumpSeq, setJumpSeq] = useState(0);
+  const [markedReq, setMarkedReq] = useState<string | null>(null);
   const [pdfLinks, setPdfLinks] = useState(false);
 
   const swapLang = (l: Lang) => {
@@ -840,7 +842,7 @@ export default function KBv2() {
   };
   const loadSample = (id: string) => {
     const s = SAMPLES.find((x) => x.id === id)!;
-    setMode("spec"); setSpec(lang === "zh" ? s.sz : s.se); setMarkets(s.markets); setUsers(s.users); setUT(true); setRes(null); setNoMarketMsg(false); setStale(false);
+    setMode("spec"); setSpec(lang === "zh" ? s.sz : s.se); setMarkets(s.markets); setUsers(s.users); setUT(true); setRes(null); setNoMarketMsg(false); setStale(false); setMarkedReq(null);
   };
   const toggleM = (r: Region) => { setMarkets(markets.includes(r) ? markets.filter((x) => x !== r) : [...markets, r]); if (res) setStale(true); };
   const toggleU = (u: UserG) => { setUT(true); setUsers(users.includes(u) ? (users.length > 1 ? users.filter((x) => x !== u) : users) : [...users, u]); if (res) setStale(true); };
@@ -852,7 +854,7 @@ export default function KBv2() {
     if (!dm.length) { setNoMarketMsg(true); return; }
     setNoMarketMsg(false); setStale(false);
     setMarkets(dm); setUsers(du); setUT(true);
-    setSelMod(null); setSelRem(null);
+    setSelMod(null); setSelRem(null); setMarkedReq(null); setFocus(null);
     setRes(analyzeSpec(txt, dm, du, !selected)); setTab("ov");
   };
   const analyze = () => analyzeText(spec);
@@ -860,7 +862,7 @@ export default function KBv2() {
   const loadScenario = (id: string) => {
     const p = PTYPES.find((x) => x.id === id); if (!p) return;
     setPtype(id); setPname(lang === "zh" ? p.dn : p.dne); setFns([...p.fnn]);
-    setMarkets([...p.mk]); setUsers([...p.us]); setUT(true); setRes(null); setNoMarketMsg(false); setStale(false); setTab("ov");
+    setMarkets([...p.mk]); setUsers([...p.us]); setUT(true); setRes(null); setNoMarketMsg(false); setStale(false); setTab("ov"); setMarkedReq(null);
   };
   const applyType = (id: string) => {
     const p = PTYPES.find((x) => x.id === id); if (!p) return;
@@ -875,9 +877,9 @@ export default function KBv2() {
     const txt = (zh ? `產品名稱：${pname.trim() || p.dn}\n產品類別：${p.tz}\n\n【主要功能】\n` : `Product: ${pname.trim() || p.dne}\nCategory: ${p.te}\n\n[Key functions]\n`) + lines.join("\n") + mkLine + uLine + "\n";
     setSpec(txt); analyzeText(txt);
   };
-  const goReq = (id: string) => { setTab("req"); setFocus(id); };
+  const goReq = (id: string) => { setTab("req"); setSelMod(null); setFocus(id); setJumpSeq((n) => n + 1); };
   const goRem = (id: string) => { setTab("rem"); setSelRem(id); };
-  useEffect(() => { if (!focus) return; const el = document.getElementById("req-" + focus); if (el) { (el as HTMLDetailsElement).open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); setFocus(null); } }, [focus, tab, res]);
+  useEffect(() => { if (!focus || tab !== "req") return; const el = document.getElementById("req-" + focus); if (el) { (el as HTMLDetailsElement).open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); setMarkedReq(focus); setFocus(null); } }, [focus, jumpSeq, tab, res]);
   useEffect(() => { if (!selRem || tab !== "rem") return; const el = document.getElementById("rem-" + selRem); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, [selRem, tab, res]);
   useEffect(() => { if (!pdfLinks) return; const to = window.setTimeout(() => { window.print(); window.setTimeout(() => setPdfLinks(false), 1500); }, 120); return () => window.clearTimeout(to); }, [pdfLinks]);
   const dl = (name: string, mime: string, data: string) => {
@@ -974,7 +976,7 @@ export default function KBv2() {
               <label style={{ ...chip(false), display: "inline-flex", alignItems: "center", gap: 6 }}>📁 {t.upload}<input type="file" accept=".txt,.md,.json,.csv" style={{ display: "none" }} onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) { const r = new FileReader(); r.onload = () => { setSpec(String(r.result)); setRes(null); }; r.readAsText(f); } }} /></label>
               <span style={{ fontSize: 12.5, color: "#a6a6a6" }}>{t.samples}</span>
               {SAMPLES.map((s) => <button key={s.id} onClick={() => loadSample(s.id)} style={{ ...chip(false), background: "#e9f6fd", color: "#1479b8", borderColor: "#bcdcf0" }}>{s.icon} {lang === "zh" ? s.mz : s.me}</button>)}
-              <button onClick={() => { setSpec(""); setRes(null); setNoMarketMsg(false); setStale(false); }} style={chip(false)}>{t.clear}</button>
+              <button onClick={() => { setSpec(""); setRes(null); setNoMarketMsg(false); setStale(false); setMarkedReq(null); setFocus(null); }} style={chip(false)}>{t.clear}</button>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", margin: "10px 0 2px" }}>
               <b style={{ fontSize: 12.5 }}>{t.mkTitle}</b>
@@ -1088,7 +1090,7 @@ export default function KBv2() {
                           <b style={{ fontSize: 13 }}>{lang === "zh" ? f.req.tz : f.req.te}</b>
                           <button onClick={() => goReq(f.req.id)} style={{ ...chip(false), marginLeft: "auto", background: "#e9f6fd", color: "#1479b8", borderColor: "#bcdcf0" }}>{t.openReq} ›</button>
                         </div>
-                        <div style={{ fontSize: 12.5, color: "#4a5568" }}><b>{t.modClause}：</b>{f.req.cs}</div>
+                        <div style={{ fontSize: 12.5, color: "#4a5568" }}><b>{t.modClause}：</b>{f.req.sc}</div>
                         <div style={{ fontSize: 12.5, color: "#4a5568", marginTop: 3 }}><b>{t.colChk}：</b>{CHK[f.req.id] ? (lang === "zh" ? CHK[f.req.id].z : CHK[f.req.id].e) : "—"}</div>
                         <div style={{ fontSize: 12.5, color: "#4a5568", marginTop: 3 }}><b>{t.colEv}：</b>{lang === "zh" ? f.req.ez : f.req.ee}</div>
                         <div style={{ fontSize: 12, marginTop: 4, display: "flex", flexWrap: "wrap", gap: 6 }}>{f.req.rm.map((id) => { const r = REMED.find((x) => x.id === id)!; return <button key={id} onClick={() => goRem(id)} style={{ ...chip(false), background: "#eefaf4", color: "#0f766e", borderColor: "#bfe3d0", fontSize: 11.5 }}>{r.id} {lang === "zh" ? r.tz : r.te} ›</button>; })}</div>
@@ -1103,7 +1105,7 @@ export default function KBv2() {
                 <div key={rg} style={{ marginBottom: 16 }}>
                   <div style={{ fontWeight: 800, fontSize: 13.5, color: "#1479b8", borderBottom: "2px solid #dbe4ee", padding: "6px 2px" }}>{RN[rg][lang === "zh" ? "zh" : "en"]} · {fs.length}</div>
                   {fs.map((f) => (
-                    <details key={f.req.id} style={{ borderBottom: "1px solid #eef2f7" }}>
+                    <details key={f.req.id} id={"req-" + f.req.id} data-jump-marked={markedReq === f.req.id ? "true" : undefined} style={{ borderBottom: "1px solid #eef2f7", scrollMarginTop: 12, ...(markedReq === f.req.id ? { outline: "3px solid #e07a1f", outlineOffset: 2, background: "#fff6e6", borderRadius: 8 } : {}) }}>
                       <summary style={{ cursor: "pointer", display: "flex", gap: 8, alignItems: "center", padding: "7px 2px", listStyle: "none" }}>
                         <Sev s={f.sev} t={t} /><Ty ty={f.req.ty} t={t} />
                         <span style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: 11, color: "#a6a6a6" }}>{f.req.id}</span>
@@ -1115,7 +1117,7 @@ export default function KBv2() {
                         <div><b style={{ fontSize: 12.5 }}>{t.colRem}：</b>{f.req.rm.map((id) => { const r = REMED.find((x) => x.id === id)!; return <button key={id} onClick={() => goRem(id)} style={{ display: "inline-block", background: "#eefaf4", border: "1px solid #bfe3d0", color: "#0f766e", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, marginRight: 6, cursor: "pointer" }}>{r.id} {lang === "zh" ? r.tz : r.te} ›</button>; })}</div>
                         <div style={{ fontSize: 12.5 }}><b>{t.colEv}：</b>{lang === "zh" ? f.req.ez : f.req.ee}</div>
                         <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: 11, color: "#a6a6a6" }}>{t.colSrc}：{f.req.sc}</div>
-                        <div style={{ background: "#f2f7fc", border: "1px solid #dbe4ee", borderRadius: 8, padding: "7px 10px", fontSize: 12.5 }}><b>{t.modClause}：</b>{f.req.cs}{CHK[f.req.id] ? <span style={{ display: "block", marginTop: 3 }}><b>{t.colChk}：</b>{lang === "zh" ? CHK[f.req.id].z : CHK[f.req.id].e}</span> : null}</div>
+                        <div style={{ background: "#f2f7fc", border: "1px solid #dbe4ee", borderRadius: 8, padding: "7px 10px", fontSize: 12.5 }}><b>{t.modClause}：</b>{f.req.sc}{CHK[f.req.id] ? <span style={{ display: "block", marginTop: 3 }}><b>{t.colChk}：</b>{lang === "zh" ? CHK[f.req.id].z : CHK[f.req.id].e}</span> : null}</div>
                         {f.req.rm.some((id) => RDEEP[id]) && (
                           <details style={{ background: "#f7fafd", border: "1px solid #dbe4ee", borderRadius: 8, padding: "6px 10px" }}>
                             <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 12.5, color: "#1479b8" }}>{t.deepLabel}</summary>
@@ -1240,7 +1242,7 @@ export default function KBv2() {
                       {fs.map((f) => (
                         <div key={f.req.id} style={{ marginBottom: 10 }}>
                           <div style={{ fontSize: 12.5, fontWeight: 800 }}>{f.req.id}　{zh ? f.req.tz : f.req.te}　<span style={{ fontWeight: 700, color: f.sev === 3 ? "#b5442f" : f.sev === 2 ? "#b7791f" : "#1479b8" }}>{t.sevF[f.sev]}</span><span style={{ fontWeight: 600, color: "#737373" }}>　{t.ty[f.req.ty]}</span></div>
-                          <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.modClause}：</b>{f.req.cs}</div>
+                          <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.modClause}：</b>{f.req.sc}</div>
                           <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.colChk}：</b>{CHK[f.req.id] ? (zh ? CHK[f.req.id].z : CHK[f.req.id].e) : "—"}</div>
                           <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.colWhy}：</b>{zh ? f.wz : f.we}</div>
                           <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.colRisk}：</b>{zh ? f.req.rz : f.req.re}</div>
