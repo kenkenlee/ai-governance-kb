@@ -708,7 +708,7 @@ const roadLinks = (x: string): [string, string][] => {
   const out: [string, string][] = [];
   const seen = new Set<string>();
   d.tp.forEach((p) => { if (p[1] && !seen.has(p[1])) { seen.add(p[1]); out.push(p); } });
-  d.os.forEach((o) => { if (o[1] && !seen.has(o[1])) { seen.add(o[1]); out.push([o[0], o[1]]); } });
+  d.os.forEach((o) => { if (o[1] && !seen.has(o[1])) { seen.add(o[1]); out.push([o[0], o[2]]); } });
   return out;
 };
 const T = {
@@ -1209,7 +1209,7 @@ export default function KBv2() {
               const nm = zh ? spec.match(/產品名稱：(.+)/) : spec.match(/Product: (.+)/);
               const prod = nm ? nm[1].trim() : (zh ? "未命名產品" : "Untitled product");
               const rems = REMED.filter((r) => res.finds.some((f) => f.req.rm.includes(r.id)));
-              const reqLinks = (rmIds: string[]): [string, string][] => { const out: [string, string][] = []; const seen = new Set<string>(); rmIds.forEach((id) => { const d = RDEEP[id]; if (!d) return; d.tp.forEach((p) => { if (p[1] && !seen.has(p[1])) { seen.add(p[1]); out.push(p); } }); d.os.forEach((o) => { if (o[1] && !seen.has(o[1])) { seen.add(o[1]); out.push([o[0], o[1]]); } }); }); return out; };
+              const reqLinks = (rmIds: string[]): [string, string][] => { const out: [string, string][] = []; const seen = new Set<string>(); rmIds.forEach((id) => { const d = RDEEP[id]; if (!d) return; d.tp.forEach((p) => { if (p[1] && !seen.has(p[1])) { seen.add(p[1]); out.push(p); } }); d.os.forEach((o) => { if (o[1] && !seen.has(o[1])) { seen.add(o[1]); out.push([o[0], o[2]]); } }); }); return out; };
               const linkBlock = (ls: [string, string][]) => (
                 <div className="reflnk" style={{ marginTop: 4, padding: "4px 10px", borderLeft: "3px solid #9cc7f3", background: "#f5f8fd", borderRadius: 4 }}>
                   <div style={{ fontSize: 10.5, fontWeight: 800, color: "#1479b8", marginBottom: 2 }}>🔗 {t.refLinks}</div>
@@ -1264,7 +1264,7 @@ export default function KBv2() {
                         <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.rdSpec}：</b>{zh ? d.sp : d.spe}</div>
                         <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.rdTpl}：</b>{d.tp.map((p) => p[0]).join(zh ? "；" : "; ")}</div>
                         {d.os.length > 0 && <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.rdOss}：</b>{d.os.map((o) => `${o[0]} (${o[2]})`).join(zh ? "；" : "; ")}</div>}
-                        {pdfLinks && d && (() => { const ls: [string, string][] = d.tp.filter((p) => p[1]); d.os.forEach((o) => { if (o[1] && !ls.some((p) => p[1] === o[1])) ls.push([o[0], o[1]]); }); return ls.length ? linkBlock(ls) : null; })()}
+                        {pdfLinks && d && (() => { const ls: [string, string][] = d.tp.filter((p) => p[1]); d.os.forEach((o) => { if (o[1] && !ls.some((p) => p[1] === o[1])) ls.push([o[0], o[2]]); }); return ls.length ? linkBlock(ls) : null; })()}
                         <div style={{ fontSize: 12, color: "#a6a6a6" }}>{t.relReqs}：{res.finds.filter((f) => f.req.rm.includes(r.id)).map((f) => f.req.id).join(", ")}</div>
                       </>)}
                     </div>
