@@ -814,7 +814,7 @@ function Fieldset({ no, title, sub, children }: { no: string; title: string; sub
 }
 
 export default function KBv2() {
-  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("kbv2-lang") as Lang) || "zh");
+  const [lang, setLang] = useState<Lang>(() => { const saved = localStorage.getItem("kbv2-lang"); return saved === "zh" || saved === "en" ? saved : "en"; });
   const t = T[lang];
   const [spec, setSpec] = useState("");
   const [markets, setMarkets] = useState<Region[]>([]);
@@ -1285,6 +1285,7 @@ export default function KBv2() {
       </main>
       <footer className="noprint" style={{ textAlign: "center", color: "#a6a6a6", fontSize: 12, padding: "0 20px 26px", lineHeight: 1.8 }}>
         <div>{t.foot}</div>
+        <div>{lang === "zh" ? "版本 " : "Version "}{t.badge}</div>
         <button onClick={() => setDiscOpen(true)} style={{ background: "none", border: "none", color: "#1479b8", textDecoration: "underline", cursor: "pointer", padding: 0, font: "inherit", marginTop: 2 }}>{t.discLink}</button>
       </footer>
       {discOpen && (
