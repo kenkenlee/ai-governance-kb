@@ -119,6 +119,514 @@ Cloud ASR (child-voice optimised), third-party LLM dialogue engine (child-safety
 Collected: children's voice recordings, images, dialogue text, emotion labels, name and age, usage behaviour
 Third parties: LLM API provider, cloud hosting`,
   },
+  {
+    id: "auraring", icon: "💍", mz: "AuraRing 健康智能指環", me: "AuraRing Health Smart Ring",
+    markets: ["EU", "US", "HK"] as Region[], users: ["general"] as UserG[],
+    sz: `產品名稱：AuraRing 健康智能指環
+產品類別：消費電子／AI穿戴式健康指環
+目標市場：歐盟、美國、香港
+目標用戶：一般消費者（成人）；建議18歲以上使用
+
+【主要功能】
+1. 健康感應：光學心率、血氧（SpO2）及皮膚體溫連續量測，睡眠分期、壓力指數及每日活動量
+2. 動作感應：6軸IMU（加速度計及陀螺儀）自動辨識步行、跑步及睡眠姿勢
+3. AI健康助理：以文字提問睡眠及恢復狀況，由第三方大語言模型（託管API）生成個人化建議及每週報告
+4. 配套應用程式：iOS／Android app顯示趨勢、目標設定及提醒
+5. 雲端同步：量測數據經藍牙同步至手機，再同步至雲端帳戶並儲存，保留12個月
+6. 藍牙5.3連線、韌體OTA更新
+
+【硬體模組】
+光學心率及血氧感應器、皮膚體溫感應器、6軸IMU、藍牙5.3、18mAh鋰電池（充電盒供電）
+
+【軟體與AI】
+睡眠分期模型、活動辨識模型、第三方LLM健康助理、配套app
+
+【資料處理】
+收集：心率、血氧、體溫、動作、睡眠、助理提問文字、帳戶電郵
+儲存：加密雲端帳戶
+第三方：LLM API供應商、雲端託管`,
+    se: `Product: AuraRing Health Smart Ring
+Category: Consumer electronics / AI wearable health ring
+Target markets: EU, US, Hong Kong
+Target users: general consumers (adults); recommended 18+
+
+[Key functions]
+1. Health sensing: continuous optical heart rate, blood oxygen (SpO2) and skin temperature measurement, sleep stages, stress index and daily activity
+2. Motion sensing: 6-axis IMU (accelerometer and gyroscope) recognises walking, running and sleep posture
+3. AI wellness assistant: users ask about sleep and recovery in text; a third-party LLM (hosted API) generates personalization advice and weekly reports
+4. Companion app: iOS/Android app shows trends, goals and reminders
+5. Cloud sync: measurements sync over Bluetooth to the phone, then to the encrypted cloud account for storage, retained 12 months
+6. Bluetooth 5.3, firmware OTA updates
+
+[Hardware modules]
+Optical heart-rate and SpO2 sensor, skin temperature sensor, 6-axis IMU, Bluetooth 5.3, 18mAh lithium battery (charging case)
+
+[Software & AI]
+Sleep-stage model, activity recognition model, third-party LLM wellness assistant, companion app
+
+[Data handling]
+Collected: heart rate, SpO2, skin temperature, motion, sleep, assistant question text, account email
+Storage: encrypted cloud account
+Third parties: LLM API provider, cloud hosting`,
+  },
+  {
+    id: "echobuds", icon: "🎧", mz: "EchoBuds AI即時翻譯耳機", me: "EchoBuds AI Live Translation Earbuds",
+    markets: ["EU", "UK", "HK"] as Region[], users: ["general"] as UserG[],
+    sz: `產品名稱：EchoBuds AI即時翻譯耳機
+產品類別：消費電子／AI穿戴式翻譯耳機
+目標市場：歐盟、英國、香港
+目標用戶：一般消費者（成人）、商務旅客
+
+【主要功能】
+1. 即時對話翻譯：雙耳麥克風陣列收音，雲端語音辨識（ASR）轉文字後，由第三方大語言模型（託管API）翻譯成40種語言
+2. 語音播放：翻譯結果以語音合成（TTS）經開放式揚聲器播放，或在配套應用程式顯示字幕
+3. 通話及會議模式：翻譯電話通話及網上會議內容，可選擇儲存譯文記錄
+4. 觸控操作：輕觸耳機切換模式、調整音量
+5. 配套應用程式：iOS／Android app管理語言、譯文記錄及韌體OTA更新
+6. 藍牙5.3連線，手機熱點上網
+
+【硬體模組】
+雙耳麥克風陣列、骨傳導感應器、開放式揚聲器、觸控面板、藍牙5.3、65mAh鋰電池（充電盒，USB-C充電）
+
+【軟體與AI】
+雲端ASR、第三方LLM翻譯引擎、TTS語音合成、配套app
+
+【資料處理】
+收集：語音錄音、譯文文字、語言設定、裝置遙測
+儲存：譯文記錄存於用戶帳戶，預設保留30天
+第三方：LLM API供應商、雲端託管`,
+    se: `Product: EchoBuds AI Live Translation Earbuds
+Category: Consumer electronics / AI wearable translation earbuds
+Target markets: EU, UK, Hong Kong
+Target users: general consumers (adults), business travellers
+
+[Key functions]
+1. Live conversation translation: dual-ear microphone arrays pick up speech, cloud speech recognition (ASR) converts it to text, and a third-party LLM (hosted API) translates it into 40 languages
+2. Spoken playback: translations are spoken through open-ear speakers by voice synthesis (TTS), or shown as captions in the companion app
+3. Call and meeting mode: translates phone calls and online meetings; users can choose to keep translation logs
+4. Touch controls: tap the earbud to switch modes and adjust volume
+5. Companion app: iOS/Android app for languages, translation logs and firmware OTA updates
+6. Bluetooth 5.3, internet via the phone hotspot
+
+[Hardware modules]
+Dual-ear microphone arrays, bone-conduction sensor, open-ear speakers, touch panel, Bluetooth 5.3, 65mAh lithium battery (charging case, USB-C)
+
+[Software & AI]
+Cloud ASR, third-party LLM translation engine, TTS voice synthesis, companion app
+
+[Data handling]
+Collected: voice recordings, translated text, language settings, device telemetry
+Storage: translation logs kept in the user account, 30 days by default
+Third parties: LLM API provider, cloud hosting`,
+  },
+  {
+    id: "dinotalk", icon: "🦕", mz: "DinoTalk AI對話恐龍", me: "DinoTalk AI Dialogue Dinosaur",
+    markets: ["EU", "US", "UK", "HK"] as Region[], users: ["general", "children"] as UserG[],
+    sz: `產品名稱：DinoTalk AI對話恐龍
+產品類別：兒童智能玩具／AI互動毛絨恐龍玩偶
+目標市場：歐盟、美國、英國、香港
+目標用戶：4–9歲兒童（主要用家）；家長為管理人
+
+【主要功能】
+1. 語音對話：腹部麥克風收音，兒童語音經雲端語音辨識（ASR）理解後，由第三方大語言模型生成回覆，以恐龍聲線語音合成（TTS）經揚聲器說出
+2. 故事及學習：恐龍主題故事、英語單詞遊戲、睡前故事，按兒童年齡調整內容
+3. 按壓互動：按壓背部及尾巴觸發不同回應
+4. 家長應用程式：設定兒童年齡、查看對話文字記錄、使用時限、內容過濾等級
+5. 雲端服務：對話文字記錄存於家長帳戶，保留60天
+6. WiFi＋藍牙連線、韌體OTA更新、LED眼睛燈效
+
+【硬體模組】
+腹部麥克風、揚聲器、LED眼睛燈效、按壓感應器、WiFi／藍牙模組、1800mAh鋰電池（USB-C充電）、可拆洗毛絨外殼
+
+【軟體與AI】
+雲端ASR（兒童語音優化）、第三方LLM對話引擎（兒童安全系統提示詞）、對話內容過濾器、家長app
+
+【資料處理】
+收集：兒童語音（即時處理，不保留錄音）、對話文字、兒童年齡、使用行為
+第三方：LLM API供應商、雲端託管`,
+    se: `Product: DinoTalk AI Dialogue Dinosaur
+Category: Children's smart toy / AI interactive plush dinosaur
+Target markets: EU, US, UK, Hong Kong
+Target users: children aged 4-9 (primary users); parents as administrators
+
+[Key functions]
+1. Voice dialogue: a belly microphone picks up the child's voice, cloud speech recognition (ASR) understands it, a third-party LLM generates replies, spoken through the speaker in a dinosaur voice by voice synthesis (TTS)
+2. Stories and learning: dinosaur-themed stories, English word games and bedtime stories, adapted to the child's age
+3. Squeeze interaction: squeezing the back and tail triggers different responses
+4. Parent app: set the child's age, review dialogue text logs, usage time limits, content filter levels
+5. Cloud service: dialogue text logs kept in the parent account for 60 days
+6. WiFi + Bluetooth, firmware OTA updates, LED eye effects
+
+[Hardware modules]
+Belly microphone, speaker, LED eye lights, squeeze sensors, WiFi/Bluetooth module, 1800mAh lithium battery (USB-C), washable plush shell
+
+[Software & AI]
+Cloud ASR (child-voice optimised), third-party LLM dialogue engine (child-safety system prompt), dialogue content filter, parent app
+
+[Data handling]
+Collected: children's voice (processed live, recordings not kept), dialogue text, child's age, usage behaviour
+Third parties: LLM API provider, cloud hosting`,
+  },
+  {
+    id: "kitchenmind", icon: "🧊", mz: "KitchenMind AI智能雪櫃", me: "KitchenMind AI Smart Fridge",
+    markets: ["EU", "US", "UK"] as Region[], users: ["general"] as UserG[],
+    sz: `產品名稱：KitchenMind AI智能雪櫃
+產品類別：智能家居／AI家電（智能雪櫃）
+目標市場：歐盟、美國、英國
+目標用戶：一般家庭消費者（成人）
+
+【主要功能】
+1. 櫃內鏡頭：開關門時自動拍攝雪櫃內部，辨識食材種類及數量
+2. 食材管理：建立庫存清單，按到期日提醒，並按庫存提供食譜推薦
+3. 語音助理：門上麥克風陣列，喚醒詞常駐待機聆聽，語音辨識（ASR）理解指令，語音合成（TTS）經揚聲器回覆
+4. AI對話：由大語言模型（LLM）對話引擎回答烹飪問題，建議每週餐單
+5. 觸控顯示屏：21吋門上顯示屏顯示庫存、食譜及家庭日曆
+6. 配套應用程式：iOS／Android app遙距查看庫存及設定溫度
+7. WiFi連線，雲端平台同步庫存及使用記錄
+
+【硬體模組】
+櫃內鏡頭×2、麥克風陣列、揚聲器、21吋觸控顯示屏、溫度感應器、WiFi模組、變頻壓縮機
+
+【軟體與AI】
+食材辨識視覺模型、雲端ASR、LLM對話引擎、食譜推薦引擎、配套app
+
+【資料處理】
+收集：櫃內影像、語音指令、食材庫存、使用記錄、家庭帳戶資料
+儲存：雲端帳戶，使用記錄保留12個月
+外部服務供應商：雲端託管、食譜內容供應商`,
+    se: `Product: KitchenMind AI Smart Fridge
+Category: Smart home / AI appliance (smart refrigerator)
+Target markets: EU, US, UK
+Target users: general household consumers (adults)
+
+[Key functions]
+1. In-fridge cameras: automatically capture the fridge interior when the door opens or closes, recognising food types and quantities
+2. Food management: builds an inventory list, reminds about expiry dates and gives recipe recommendations from the inventory
+3. Voice assistant: door microphone array, wake word with always-on standby listening; speech recognition (ASR) understands commands and voice synthesis (TTS) replies through the speaker
+4. AI dialogue: an LLM dialogue engine answers cooking questions and suggests weekly meal plans
+5. Touch display: 21-inch door display showing inventory, recipes and the family calendar
+6. Companion app: iOS/Android app to check inventory remotely and set temperatures
+7. WiFi, cloud platform syncs inventory and usage logs
+
+[Hardware modules]
+2 in-fridge cameras, microphone array, speaker, 21-inch touch display, temperature sensors, WiFi module, inverter compressor
+
+[Software & AI]
+Food recognition vision model, cloud ASR, LLM dialogue engine, recipe recommendation engine, companion app
+
+[Data handling]
+Collected: interior images, voice commands, food inventory, usage logs, household account data
+Storage: cloud account; usage logs retained 12 months
+External service providers: cloud hosting, recipe content provider`,
+  },
+  {
+    id: "servebot", icon: "🤖", mz: "ServeBot D1 餐廳送餐服務機器人", me: "ServeBot D1 Restaurant Delivery Service Robot",
+    markets: ["EU", "US", "HK"] as Region[], users: ["general"] as UserG[],
+    sz: `產品名稱：ServeBot D1 餐廳送餐服務機器人
+產品類別：商用服務機器人／室內送餐機器人
+目標市場：歐盟、美國、香港
+目標用戶：餐廳及酒店營運商（企業客戶）；於餐廳內接觸一般顧客
+
+【主要功能】
+1. 自主導航：激光雷達＋深度鏡頭建立場地地圖，規劃送餐路線並避開顧客及障礙物
+2. 托盤感應：三層托盤重量感應，確認餐點已被取走
+3. 語音互動：麥克風收音，語音辨識（ASR）理解顧客簡單指令，以語音合成（TTS）經揚聲器提示「請取餐」
+4. 迎賓模式：在門口以語音及顯示屏歡迎顧客，播放宣傳內容
+5. 車隊管理平台：雲端平台分配任務、顯示各機器人位置及狀態、記錄運行日誌
+6. 配套應用程式：店員以平板電腦app呼叫機器人及設定路線
+7. WiFi連線、韌體OTA更新、自動返回充電座
+
+【硬體模組】
+激光雷達、深度鏡頭、超聲波感應器、防撞感應條、麥克風、揚聲器、10吋顯示屏、驅動輪組、WiFi模組、25.6V鋰電池（自動充電座）
+
+【軟體與AI】
+SLAM導航及避障模型、人物偵測模型、雲端ASR、TTS語音提示、車隊管理平台、店員app
+
+【資料處理】
+收集：環境影像（導航用途）、環境地圖、語音指令、運行日誌、店員帳戶資料
+儲存：雲端平台，運行日誌保留90天
+外部服務供應商：雲端託管`,
+    se: `Product: ServeBot D1 Restaurant Delivery Service Robot
+Category: Commercial service robot / indoor food delivery robot
+Target markets: EU, US, Hong Kong
+Target users: restaurant and hotel operators (business customers); general diners interact with it in the venue
+
+[Key functions]
+1. Autonomous navigation: LiDAR + depth camera builds an indoor map, plans delivery routes and avoids diners and obstacles
+2. Tray sensing: weight sensors on three trays confirm that dishes have been taken
+3. Voice interaction: a microphone picks up speech, speech recognition (ASR) understands simple diner commands, and voice synthesis (TTS) prompts "please take your dishes" through the speaker
+4. Greeter mode: welcomes diners at the entrance by voice and on the display, and plays promotional content
+5. Fleet management platform: the cloud platform assigns tasks, shows each robot's position and status, and keeps operation logs
+6. Companion app: staff call robots and set routes from a tablet app
+7. WiFi, firmware OTA updates, automatic return to the charging dock
+
+[Hardware modules]
+LiDAR, depth camera, ultrasonic sensors, bumper strip, microphone, speaker, 10-inch display, drive wheels, WiFi module, 25.6V lithium battery (auto charging dock)
+
+[Software & AI]
+SLAM navigation and obstacle-avoidance model, person detection model, cloud ASR, TTS voice prompts, fleet management platform, staff app
+
+[Data handling]
+Collected: surroundings images (for navigation), venue maps, voice commands, operation logs, staff account data
+Storage: cloud platform; operation logs retained 90 days
+External service providers: cloud hosting`,
+  },
+  {
+    id: "meterlink", icon: "💧", mz: "MeterLink 智能水錶連網感測器", me: "MeterLink Smart Water Meter Connected Sensor",
+    markets: ["EU", "UK", "HK"] as Region[], users: ["general"] as UserG[],
+    sz: `產品名稱：MeterLink 智能水錶連網感測器
+產品類別：通用連網IoT裝置／智能水錶及漏水感測器
+目標市場：歐盟、英國、香港
+目標用戶：物業管理公司及住宅用戶（成人）
+
+【主要功能】
+1. 用水計量：以流量感應器記錄每小時用水量
+2. 漏水偵測：按用水模式偵測持續流水及異常用量，發出漏水警報
+3. 遙距讀錶：數據經LoRaWAN或NB-IoT無線網絡（wireless）傳送至雲端平台
+4. 物業管理平台：雲端儀表板顯示各單位用量、警報及裝置電池狀態，資料儲存24個月
+5. 配套應用程式：住戶以iOS／Android app查看每日用量及接收漏水通知
+6. 個人化：按住戶過往用量提供個人化節水建議
+7. 韌體OTA更新
+
+【硬體模組】
+流量感應器、LoRaWAN／NB-IoT通訊模組、防水外殼（IP68）、鋰電池（設計壽命10年）
+
+【軟體與AI】
+用水模式異常偵測模型、雲端物業管理平台、住戶app
+
+【資料處理】
+收集：用水量、用水時間模式、裝置狀態、住戶單位編號及帳戶資料
+儲存：雲端平台24個月
+外部服務供應商：雲端託管、電訊網絡供應商`,
+    se: `Product: MeterLink Smart Water Meter Connected Sensor
+Category: General connected IoT device / smart water meter and leak sensor
+Target markets: EU, UK, Hong Kong
+Target users: property management companies and residential users (adults)
+
+[Key functions]
+1. Water metering: a flow sensor records hourly water consumption
+2. Leak detection: detects continuous flow and unusual consumption from usage patterns and raises leak alerts
+3. Remote reading: data is sent to the cloud platform over the LoRaWAN or NB-IoT wireless network
+4. Property management platform: a cloud dashboard shows consumption, alerts and device battery status per unit; data storage for 24 months
+5. Companion app: residents view daily consumption and receive leak notifications in the iOS/Android app
+6. Personalization: personalized water-saving tips based on each resident's past consumption
+7. Firmware OTA updates
+
+[Hardware modules]
+Flow sensor, LoRaWAN / NB-IoT communication module, waterproof housing (IP68), lithium battery (10-year design life)
+
+[Software & AI]
+Usage-pattern anomaly detection model, cloud property management platform, resident app
+
+[Data handling]
+Collected: water consumption, time-of-use patterns, device status, resident unit number and account data
+Storage: cloud platform, 24 months
+External service providers: cloud hosting, telecom network provider`,
+  },
+  {
+    id: "taskpilot", icon: "🧭", mz: "TaskPilot AI代理工作平台", me: "TaskPilot AI Agent Workspace",
+    markets: ["UK", "HK", "EU"] as Region[], users: ["general"] as UserG[],
+    sz: `產品名稱：TaskPilot AI代理工作平台
+產品類別：AI軟件服務／AI增值服務平台（自主AI代理）
+目標市場：英國、香港、歐盟
+目標用戶：中小企員工、自由工作者及一般消費者（成人）
+
+【主要功能】
+1. 自主任務代理：用戶以文字描述目標（如市場研究、製作簡報、整理試算表），AI代理自行規劃步驟並執行
+2. 雲端虛擬電腦：代理在雲端沙盒瀏覽器及終端機中操作網頁、撰寫程式及生成文件、簡報和圖表
+3. 多模型編排：由第三方大語言模型（託管API）負責規劃及生成內容，並呼叫搜尋及程式工具
+4. 成果交付：生成的報告、網頁及檔案可下載，或由用戶選擇對外分享連結
+5. 任務記錄：每個任務的步驟、輸入及產出儲存於用戶帳戶，保留180天
+6. 網頁應用程式及流動應用程式（iOS／Android）
+7. 訂閱方案：免費額度＋按月訂閱，網上支付
+
+【服務模組】
+網頁及流動應用程式、雲端代理執行環境（沙盒瀏覽器、終端機）、第三方LLM API、檔案儲存、支付閘道
+
+【軟體與AI】
+第三方LLM規劃及生成引擎、工具呼叫框架、內容安全過濾器、任務排程服務
+
+【資料處理】
+收集：任務指令文字、用戶上載的文件、代理瀏覽的網頁內容、生成成果、帳戶及帳單資料
+儲存：雲端用戶帳戶，任務記錄保留180天
+第三方：LLM API供應商、雲端託管、支付服務供應商`,
+    se: `Product: TaskPilot AI Agent Workspace
+Category: AI software service / AI value-added service platform (autonomous AI agent)
+Target markets: UK, Hong Kong, EU
+Target users: SME staff, freelancers and general consumers (adults)
+
+[Key functions]
+1. Autonomous task agent: users describe a goal in text (for example market research, building a slide deck, cleaning a spreadsheet); the AI agent plans the steps and carries them out
+2. Cloud virtual computer: the agent works in a cloud sandbox browser and terminal to operate websites, write code and generate documents, slides and charts
+3. Multi-model orchestration: a third-party LLM (hosted API) handles planning and generative output, and calls search and code tools
+4. Deliverables: generated reports, web pages and files can be downloaded, or shared by link if the user chooses
+5. Task history: each task's steps, inputs and outputs are kept in the user account for 180 days
+6. Web app and mobile app (iOS/Android)
+7. Subscription plans: free quota + monthly subscription, online payment
+
+[Service modules]
+Web and mobile apps, cloud agent runtime (sandbox browser, terminal), third-party LLM API, file storage, payment gateway
+
+[Software & AI]
+Third-party LLM planning and generation engine, tool-calling framework, content safety filter, task scheduling service
+
+[Data handling]
+Collected: task instruction text, documents uploaded by users, web page content browsed by the agent, generated deliverables, account and billing data
+Storage: cloud user account; task history retained 180 days
+Third parties: LLM API provider, cloud hosting, payment service provider`,
+  },
+  {
+    id: "summariq", icon: "📝", mz: "SummarIQ AI筆記與摘要平台", me: "SummarIQ AI Notes & Summary Platform",
+    markets: ["US", "HK", "UK"] as Region[], users: ["general"] as UserG[],
+    sz: `產品名稱：SummarIQ AI筆記與摘要平台
+產品類別：AI軟件服務／AI增值服務平台（筆記、轉錄及摘要）
+目標市場：美國、香港、英國
+目標用戶：學生、專業人士及一般消費者（成人）；建議16歲以上使用
+
+【主要功能】
+1. 影音轉錄：用戶上載影片或音訊檔，或以瀏覽器擴充功能讀取網上影片字幕，雲端語音辨識（ASR）轉為文字稿
+2. AI摘要：大語言模型（LLM）生成重點摘要、章節大綱、思維導圖及溫習閃卡
+3. AI筆記對話：用戶就文字稿內容提問，由對話引擎引用原文段落作答
+4. 翻譯：文字稿及摘要可翻譯成30種語言
+5. 筆記庫：筆記、文字稿及摘要儲存於用戶帳戶，可匯出PDF或分享連結
+6. 網頁應用程式、瀏覽器擴充功能及流動應用程式（iOS／Android）
+7. 訂閱方案：免費額度＋每月訂閱，網上支付
+
+【服務模組】
+網頁應用程式、瀏覽器擴充功能、流動應用程式、雲端ASR、LLM API、筆記資料庫、支付閘道
+
+【軟體與AI】
+雲端ASR、LLM摘要及問答引擎、翻譯模型、內容過濾器
+
+【資料處理】
+收集：上載的影片及音訊、文字稿、筆記、提問記錄、帳戶及帳單資料
+儲存：雲端用戶帳戶；用戶可隨時刪除
+第三方：LLM API供應商、雲端託管、支付服務供應商`,
+    se: `Product: SummarIQ AI Notes & Summary Platform
+Category: AI software service / AI value-added service platform (notes, transcription and summaries)
+Target markets: US, Hong Kong, UK
+Target users: students, professionals and general consumers (adults); recommended 16+
+
+[Key functions]
+1. Media transcription: users upload media or audio files, or use the browser extension to read online media captions; cloud speech recognition (ASR) converts them to transcripts
+2. AI summaries: an LLM generates key-point summaries, chapter outlines, mind maps and revision flashcards
+3. Chat with notes: users ask questions about the transcript, and the dialogue engine answers with citations to the source passages
+4. Translation: transcripts and summaries can be translated into 30 languages
+5. Notes library: notes, transcripts and summaries are kept in the user account and can be exported as PDF or shared by link
+6. Web app, browser extension and mobile app (iOS/Android)
+7. Subscription plans: free quota + monthly subscription, online payment
+
+[Service modules]
+Web app, browser extension, mobile app, cloud ASR, LLM API, notes database, payment gateway
+
+[Software & AI]
+Cloud ASR, LLM summary and Q&A engine, translation model, content filter
+
+[Data handling]
+Collected: uploaded media and audio, transcripts, notes, question logs, account and billing data
+Storage: cloud user account; users can delete at any time
+Third-party services: LLM API provider, cloud hosting, payment service provider`,
+  },
+  {
+    id: "tokenbridge", icon: "🪙", mz: "TokenBridge AI模型API聚合平台", me: "TokenBridge AI Model API Aggregation Platform",
+    markets: ["HK", "EU", "US"] as Region[], users: ["general"] as UserG[],
+    sz: `產品名稱：TokenBridge AI模型API聚合平台
+產品類別：基礎AI服務／AI模型API及token平台
+目標市場：香港、歐盟、美國
+目標用戶：軟件開發商、企業AI團隊及獨立開發者（企業及成人用戶）
+
+【主要功能】
+1. 統一API：開發者以一組API金鑰呼叫多家第三方大語言模型、語音辨識（ASR）、語音合成（TTS）及圖像生成模型
+2. token計量及路由：按輸入及輸出token計量用量，按價格、延遲或地區自動路由請求，並在模型故障時自動切換
+3. 預付token額度：企業購買預付token額度，按用量扣減，支援網上支付及月結發票
+4. 開發者控制台：網頁控制台管理API金鑰、用量報表、速率限制及帳單
+5. 請求日誌：預設儲存請求及回應日誌7天以便除錯，企業客戶可關閉
+6. 資料區域選擇：可選擇請求在歐盟、美國或亞洲區域處理
+
+【服務模組】
+API閘道、模型路由服務、token計量及計費系統、開發者網頁控制台、日誌儲存、支付閘道
+
+【軟體與AI】
+多家第三方LLM及生成式模型接入、路由及負載平衡、內容審核轉發、用量異常偵測
+
+【資料處理】
+收集：開發者提交的提示詞及模型回應、API金鑰、用量及token記錄、企業帳戶及帳單資料
+儲存：雲端伺服器；請求日誌預設保留7天
+第三方：上游模型供應商、雲端託管、支付服務供應商`,
+    se: `Product: TokenBridge AI Model API Aggregation Platform
+Category: Basic AI service / AI model API and token platform
+Target markets: Hong Kong, EU, US
+Target users: software companies, enterprise AI teams and independent developers (business and adult users)
+
+[Key functions]
+1. Unified API: developers use one API key to call third-party large language models (LLMs), speech recognition (ASR), voice synthesis (TTS) and image generation models from several providers
+2. Token metering and routing: usage is metered by input and output tokens; requests are routed automatically by price, latency or region, with automatic failover
+3. Prepaid token credits: businesses buy prepaid token credits, deducted by usage, with online payment and monthly invoices
+4. Developer console: a web console to manage API keys, usage reports, rate limits and billing
+5. Request logs: request and response logs are kept for 7 days by default for debugging; enterprise customers can turn this off
+6. Data region choice: requests can be processed in the EU, US or Asia region
+
+[Service modules]
+API gateway, model routing service, token metering and billing system, developer web console, log storage, payment gateway
+
+[Software & AI]
+Connections to several third-party LLM and generative models, routing and load balancing, moderation forwarding, usage anomaly detection
+
+[Data handling]
+Collected: prompts and model responses submitted by developers, API keys, usage and token records, business account and billing data
+Storage: cloud servers; request logs retained 7 days by default
+Third parties: upstream model providers, cloud hosting, payment service provider`,
+  },
+  {
+    id: "modelforge", icon: "🧠", mz: "ModelForge 基礎模型服務", me: "ModelForge Foundation Model Service",
+    markets: ["EU", "US", "HK", "CN"] as Region[], users: ["general"] as UserG[],
+    sz: `產品名稱：ModelForge 基礎模型服務
+產品類別：基礎AI服務／大語言模型（LLM）模型供應商
+目標市場：歐盟、美國、香港、中國內地
+目標用戶：企業客戶、軟件開發商及AI應用開發者（企業及成人用戶）
+
+【主要功能】
+1. 基礎模型系列：提供自研大語言模型系列（7B至70B參數），包括對話、程式碼及多語言模型
+2. 推理API及專屬部署：透過託管API提供推理服務，或在客戶的私有雲部署模型
+3. 模型微調：客戶可用自有數據集微調模型，微調後的模型只供該客戶使用
+4. 開放權重版本：部分模型提供開放權重下載，附模型卡及使用政策
+5. 安全評估：推出前進行紅隊測試及內容安全評估，API內建內容過濾
+6. 開發者平台：網頁平台提供API金鑰、用量儀表板、文件及按token計費
+
+【服務模組】
+推理伺服器叢集、模型庫及模型卡、微調服務、開發者網頁平台、用量及日誌儲存
+
+【軟體與AI】
+自研大語言模型、微調工具鏈、安全對齊及內容過濾、評估基準
+
+【資料處理】
+收集：客戶提交的提示詞及模型輸出、客戶提供的微調數據集、API金鑰、用量記錄、企業帳戶資料
+儲存：雲端伺服器；API日誌保留30天；微調數據集於微調完成後刪除
+外部服務供應商：雲端託管、數據中心供應商`,
+    se: `Product: ModelForge Foundation Model Service
+Category: Basic AI service / large language model (LLM) provider
+Target markets: EU, US, Hong Kong, Mainland China
+Target users: enterprise customers, software companies and AI developers (business and adult users)
+
+[Key functions]
+1. Foundation model family: an in-house family of large language models (7B to 70B parameters), including chat, code and multilingual models
+2. Inference API and dedicated deployment: inference through a managed API, or model deployment in the customer's private cloud
+3. Model fine-tuning: customers can fine-tune models on their own datasets; a fine-tuned model is available only to that customer
+4. Open-weight releases: some models are offered as open-weight downloads with model cards and a usage policy
+5. Safety evaluation: red-team testing and content-safety evaluation before release; built-in content filtering in the API
+6. Developer platform: a web platform with API keys, usage dashboard, documentation and per-token billing
+
+[Service modules]
+Inference server clusters, model registry and model cards, fine-tuning service, developer web platform, usage and log storage
+
+[Software & AI]
+In-house large language models, fine-tuning toolchain, safety alignment and content filtering, evaluation benchmarks
+
+[Data handling]
+Collected: prompts and model outputs submitted by customers, fine-tuning datasets provided by customers, API keys, usage records, business account data
+Storage: cloud servers; API logs retained 30 days; fine-tuning datasets deleted after fine-tuning
+External service providers: cloud hosting, data centre provider`,
+  },
 ];
 
 const MODULES: Mod[] = [
@@ -334,9 +842,12 @@ interface Analysis {
   byMod: Record<string, Finding[]>;
   road: { d30: string[]; d60: string[]; d90: string[] };
   stats: { m: number; r: number; h: number; med: number; l: number; rem: number; adv: number };
+  markets: Region[];
+  users: UserG[];
+  marketsAuto: boolean;
 }
 
-function analyzeSpec(spec: string, markets: Region[], users: UserG[]): Analysis {
+function analyzeSpec(spec: string, markets: Region[], users: UserG[], marketsAuto = false): Analysis {
   const low = spec.toLowerCase();
   const det = MODULES.map((m) => {
     const hits: string[] = [];
@@ -347,6 +858,7 @@ function analyzeSpec(spec: string, markets: Region[], users: UserG[]): Analysis 
   const modTags = Array.from(new Set(det.flatMap((d) => d.m.g)));
   const finds: Finding[] = [];
   for (const q of CATALOGUE) {
+    if (q.r !== "GL" && !markets.includes(q.r)) continue;
     if (q.tm && !q.tm.some((x) => markets.includes(x))) continue;
     if (q.tu === "children" && !users.includes("children")) continue;
     const comps = q.md ? modIds.filter((id) => q.md!.includes(id)) : [];
@@ -371,7 +883,7 @@ function analyzeSpec(spec: string, markets: Region[], users: UserG[]): Analysis 
     d90: remIds(1).map(remName).concat(det.some((d) => d.m.c === "hw") ? [remName("R16")] : []),
   };
   const stats = { m: det.length, r: finds.length, h: finds.filter((f) => f.sev === 3).length, med: finds.filter((f) => f.sev === 2).length, l: finds.filter((f) => f.sev === 1).length, rem: new Set(finds.flatMap((f) => f.req.rm)).size, adv: finds.filter((f) => f.req.ty === "advice").length };
-  return { mods: det, finds, byMod, road, stats };
+  return { mods: det, finds, byMod, road, stats, markets: [...markets], users: [...users], marketsAuto };
 }
 
 
@@ -704,7 +1216,7 @@ const roadLinks = (x: string): [string, string][] => {
   const out: [string, string][] = [];
   const seen = new Set<string>();
   d.tp.forEach((p) => { if (p[1] && !seen.has(p[1])) { seen.add(p[1]); out.push(p); } });
-  d.os.forEach((o) => { if (o[1] && !seen.has(o[1])) { seen.add(o[1]); out.push([o[0], o[1]]); } });
+  d.os.forEach((o) => { if (o[1] && !seen.has(o[1])) { seen.add(o[1]); out.push([o[0], o[2]]); } });
   return out;
 };
 const T = {
@@ -721,7 +1233,7 @@ const T = {
     advDesc: "以下事項涉及分類判斷或個案事實，建議由法律／合規專業人士確認。",
     noMod: "未偵測到已知模組——請檢查規格用語，或調整市場／用戶設定。",
     needSpec: "請先輸入產品規格，或載入內建示範產品。",
-    detNote: "已自動偵測——", colComp: "涉及模組", colRisk: "不處理的風險", colRem: "整改", colEv: "所需證據", colSrc: "來源",
+    detNote: "已自動偵測——", scopeLine: "本次分析的目標市場：{m}（另含通用／國際項目）", scopeAuto: "（從規格文字自動偵測）", noMarket: "請至少選擇一個目標市場；規格文字中未偵測到目標市場。", staleNotice: "目標市場／用戶設定已更改，請重新執行合規分析以更新結果。", noResult: "所選目標市場沒有適用要求。請檢查規格用語或調整目標市場。", colComp: "涉及模組", colRisk: "不處理的風險", colRem: "整改", colEv: "所需證據", colSrc: "來源",
     modReqs: "項適用要求", modData: "處理資料", modKw: "偵測詞", relReqs: "對應要求",
     road1: "首30天（先處理高風險）", road2: "31–60天（中風險）", road3: "61–90天（低風險／認證）", roadEmpty: "此等級暫無事項。", deepLabel: "深一度詳情（解說／行動／工具／參考）", deepX: "詳細解說", deepA: "建議行動", deepT: "工具及範本", deepR: "參考依據",
     exportJ: "匯出 JSON 報告", exportC: "匯出 CSV 清單",
@@ -757,7 +1269,7 @@ const T = {
     advDesc: "These involve classification judgement or case facts — have legal/compliance professionals confirm.",
     noMod: "No known modules detected — check the spec wording, or adjust markets/users.",
     needSpec: "Enter a product spec first, or load a built-in sample.",
-    detNote: "Auto-detected — ", colComp: "Components", colRisk: "Risk if ignored", colRem: "Remediation", colEv: "Evidence needed", colSrc: "Source",
+    detNote: "Auto-detected — ", scopeLine: "Target markets analysed: {m} (plus Global items)", scopeAuto: "(auto-detected from spec text)", noMarket: "Select at least one target market; none was detected in the spec text.", staleNotice: "Target markets/users changed. Run the compliance analysis again to update results.", noResult: "No applicable requirements for the selected target markets. Check the spec wording or adjust the target markets.", colComp: "Components", colRisk: "Risk if ignored", colRem: "Remediation", colEv: "Evidence needed", colSrc: "Source",
     modReqs: " applicable requirements", modData: "Data handled", modKw: "Detected via", relReqs: "Maps to requirements",
     road1: "First 30 days (high risk first)", road2: "Days 31–60 (medium risk)", road3: "Days 61–90 (low risk / certification)", roadEmpty: "Nothing at this level.", deepLabel: "Deep dive (explanation / actions / tools / references)", deepX: "Detailed explanation", deepA: "Recommended actions", deepT: "Tools & templates", deepR: "References",
     exportJ: "Export JSON report", exportC: "Export CSV list",
@@ -810,13 +1322,15 @@ function Fieldset({ no, title, sub, children }: { no: string; title: string; sub
 }
 
 export default function KBv2() {
-  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("kbv2-lang") as Lang) || "zh");
+  const [lang, setLang] = useState<Lang>(() => { const saved = localStorage.getItem("kbv2-lang"); return saved === "zh" || saved === "en" ? saved : "en"; });
   const t = T[lang];
   const [spec, setSpec] = useState("");
   const [markets, setMarkets] = useState<Region[]>([]);
   const [users, setUsers] = useState<UserG[]>(["general"]);
   const [usersTouched, setUT] = useState(false);
   const [res, setRes] = useState<Analysis | null>(null);
+  const [noMarketMsg, setNoMarketMsg] = useState(false);
+  const [stale, setStale] = useState(false);
   const [tab, setTab] = useState("ov");
   const [mode, setMode] = useState<"spec" | "scen">("spec");
   const [discOpen, setDiscOpen] = useState(false);
@@ -826,6 +1340,8 @@ export default function KBv2() {
   const [selMod, setSelMod] = useState<string | null>(null);
   const [selRem, setSelRem] = useState<string | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
+  const [jumpSeq, setJumpSeq] = useState(0);
+  const [markedReq, setMarkedReq] = useState<string | null>(null);
   const [pdfLinks, setPdfLinks] = useState(false);
 
   const swapLang = (l: Lang) => {
@@ -834,24 +1350,27 @@ export default function KBv2() {
   };
   const loadSample = (id: string) => {
     const s = SAMPLES.find((x) => x.id === id)!;
-    setMode("spec"); setSpec(lang === "zh" ? s.sz : s.se); setMarkets(s.markets); setUsers(s.users); setUT(true); setRes(null);
+    setMode("spec"); setSpec(lang === "zh" ? s.sz : s.se); setMarkets(s.markets); setUsers(s.users); setUT(true); setRes(null); setNoMarketMsg(false); setStale(false); setMarkedReq(null);
   };
-  const toggleM = (r: Region) => setMarkets(markets.includes(r) ? markets.filter((x) => x !== r) : [...markets, r]);
-  const toggleU = (u: UserG) => { setUT(true); setUsers(users.includes(u) ? (users.length > 1 ? users.filter((x) => x !== u) : users) : [...users, u]); };
+  const toggleM = (r: Region) => { setMarkets(markets.includes(r) ? markets.filter((x) => x !== r) : [...markets, r]); if (res) setStale(true); };
+  const toggleU = (u: UserG) => { setUT(true); setUsers(users.includes(u) ? (users.length > 1 ? users.filter((x) => x !== u) : users) : [...users, u]); if (res) setStale(true); };
   const analyzeText = (txt: string) => {
     if (!txt.trim()) return;
-    const dm = markets.length ? markets : detectMarkets(txt);
+    const selected = markets.length > 0;
+    const dm = selected ? markets : detectMarkets(txt);
     const du = usersTouched ? users : detectUsers(txt);
+    if (!dm.length) { setNoMarketMsg(true); return; }
+    setNoMarketMsg(false); setStale(false);
     setMarkets(dm); setUsers(du); setUT(true);
-    setSelMod(null); setSelRem(null);
-    setRes(analyzeSpec(txt, dm, du)); setTab("ov");
+    setSelMod(null); setSelRem(null); setMarkedReq(null); setFocus(null);
+    setRes(analyzeSpec(txt, dm, du, !selected)); setTab("ov");
   };
   const analyze = () => analyzeText(spec);
   const toggleF = (id: string) => setFns(fns.includes(id) ? fns.filter((x) => x !== id) : [...fns, id]);
   const loadScenario = (id: string) => {
     const p = PTYPES.find((x) => x.id === id); if (!p) return;
     setPtype(id); setPname(lang === "zh" ? p.dn : p.dne); setFns([...p.fnn]);
-    setMarkets([...p.mk]); setUsers([...p.us]); setUT(true); setRes(null); setTab("ov");
+    setMarkets([...p.mk]); setUsers([...p.us]); setUT(true); setRes(null); setNoMarketMsg(false); setStale(false); setTab("ov"); setMarkedReq(null);
   };
   const applyType = (id: string) => {
     const p = PTYPES.find((x) => x.id === id); if (!p) return;
@@ -866,16 +1385,16 @@ export default function KBv2() {
     const txt = (zh ? `產品名稱：${pname.trim() || p.dn}\n產品類別：${p.tz}\n\n【主要功能】\n` : `Product: ${pname.trim() || p.dne}\nCategory: ${p.te}\n\n[Key functions]\n`) + lines.join("\n") + mkLine + uLine + "\n";
     setSpec(txt); analyzeText(txt);
   };
-  const goReq = (id: string) => { setTab("req"); setFocus(id); };
+  const goReq = (id: string) => { setTab("req"); setSelMod(null); setFocus(id); setJumpSeq((n) => n + 1); };
   const goRem = (id: string) => { setTab("rem"); setSelRem(id); };
-  useEffect(() => { if (!focus) return; const el = document.getElementById("req-" + focus); if (el) { (el as HTMLDetailsElement).open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); setFocus(null); } }, [focus, tab, res]);
+  useEffect(() => { if (!focus || tab !== "req") return; const el = document.getElementById("req-" + focus); if (el) { (el as HTMLDetailsElement).open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); setMarkedReq(focus); setFocus(null); } }, [focus, jumpSeq, tab, res]);
   useEffect(() => { if (!selRem || tab !== "rem") return; const el = document.getElementById("rem-" + selRem); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, [selRem, tab, res]);
   useEffect(() => { if (!pdfLinks) return; const to = window.setTimeout(() => { window.print(); window.setTimeout(() => setPdfLinks(false), 1500); }, 120); return () => window.clearTimeout(to); }, [pdfLinks]);
   const dl = (name: string, mime: string, data: string) => {
     const b = new Blob([data], { type: mime }); const u = URL.createObjectURL(b);
     const a = document.createElement("a"); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
   };
-  const exportJson = () => { if (!res) return; dl(`kb-v2-${tsn()}.json`, "application/json", JSON.stringify({ generatedAt: new Date().toISOString(), lang, markets, users, modules: res.mods.map((d) => ({ id: d.m.id, zh: d.m.tz, en: d.m.te, cat: d.m.c, hits: d.hits })), findings: res.finds.map((f) => ({ id: f.req.id, region: f.req.r, type: f.req.ty, severity: f.sev, comps: f.comps, titleZh: f.req.tz, titleEn: f.req.te, whyZh: f.wz, whyEn: f.we, riskZh: f.req.rz, riskEn: f.req.re, remediation: f.req.rm, evidenceZh: f.req.ez, evidenceEn: f.req.ee, source: f.req.sc })), roadmap: res.road }, null, 2)); };
+  const exportJson = () => { if (!res) return; dl(`kb-v2-${tsn()}.json`, "application/json", JSON.stringify({ generatedAt: new Date().toISOString(), lang, markets: res.markets, users: res.users, modules: res.mods.map((d) => ({ id: d.m.id, zh: d.m.tz, en: d.m.te, cat: d.m.c, hits: d.hits })), findings: res.finds.map((f) => ({ id: f.req.id, region: f.req.r, type: f.req.ty, severity: f.sev, comps: f.comps, titleZh: f.req.tz, titleEn: f.req.te, whyZh: f.wz, whyEn: f.we, riskZh: f.req.rz, riskEn: f.req.re, remediation: f.req.rm, evidenceZh: f.req.ez, evidenceEn: f.req.ee, source: f.req.sc })), roadmap: res.road }, null, 2)); };
   const exportCsv = () => { if (!res) return; const zh = lang === "zh"; const head = zh ? ["要求編號", "地區", "類別", "風險", "涉及模組", "要求", "風險說明", "整改", "來源"] : ["Req ID", "Region", "Type", "Severity", "Components", "Requirement", "Risk", "Remediation", "Source"]; const rows = res.finds.map((f) => [f.req.id, RN[f.req.r][zh ? "zh" : "en"], t.ty[f.req.ty], t.sevF[f.sev], f.comps.join(" "), zh ? f.req.tz : f.req.te, zh ? f.req.rz : f.req.re, f.req.rm.join(" "), f.req.sc].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(",")); dl(`kb-v2-${tsn()}.csv`, "text/csv", "\uFEFF" + [head.join(","), ...rows].join("\n")); };
 
   const chip = (on: boolean) => ({ padding: "4px 12px", borderRadius: 999, cursor: "pointer", fontSize: 12.5, fontWeight: 600, border: on ? "none" : "1px solid #c9d6e2", background: on ? "#1479b8" : "#fff", color: on ? "#fff" : "#737373" });
@@ -955,6 +1474,7 @@ export default function KBv2() {
               <div style={{ borderTop: "1px dashed #c9d6e2", marginTop: 18, paddingTop: 16, display: "flex", alignItems: "center", gap: 14 }}>
                 <button onClick={runScenario} disabled={fns.length === 0} style={{ padding: "10px 26px", borderRadius: 10, cursor: fns.length ? "pointer" : "default", border: "none", fontWeight: 800, fontSize: 14.5, color: "#fff", background: "linear-gradient(135deg,#31adee,#9cc7f3)", opacity: fns.length ? 1 : 0.5, boxShadow: "0 6px 16px rgba(49,173,238,.35)" }}>⚡ {t.run}</button>
                 {fns.length === 0 && <span style={{ fontSize: 12.5, color: "#a0522d" }}>{t.needFns}</span>}
+                {noMarketMsg && <span style={{ fontSize: 12.5, color: "#b5442f", fontWeight: 600 }}>{t.noMarket}</span>}
               </div>
             </div>
           )}
@@ -964,7 +1484,7 @@ export default function KBv2() {
               <label style={{ ...chip(false), display: "inline-flex", alignItems: "center", gap: 6 }}>📁 {t.upload}<input type="file" accept=".txt,.md,.json,.csv" style={{ display: "none" }} onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) { const r = new FileReader(); r.onload = () => { setSpec(String(r.result)); setRes(null); }; r.readAsText(f); } }} /></label>
               <span style={{ fontSize: 12.5, color: "#a6a6a6" }}>{t.samples}</span>
               {SAMPLES.map((s) => <button key={s.id} onClick={() => loadSample(s.id)} style={{ ...chip(false), background: "#e9f6fd", color: "#1479b8", borderColor: "#bcdcf0" }}>{s.icon} {lang === "zh" ? s.mz : s.me}</button>)}
-              <button onClick={() => { setSpec(""); setRes(null); }} style={chip(false)}>{t.clear}</button>
+              <button onClick={() => { setSpec(""); setRes(null); setNoMarketMsg(false); setStale(false); setMarkedReq(null); setFocus(null); }} style={chip(false)}>{t.clear}</button>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", margin: "10px 0 2px" }}>
               <b style={{ fontSize: 12.5 }}>{t.mkTitle}</b>
@@ -973,8 +1493,9 @@ export default function KBv2() {
               {(["general", "children"] as UserG[]).map((u) => <button key={u} onClick={() => toggleU(u)} style={chip(users.includes(u))}>{t.usersT[u]}</button>)}
               <span style={{ fontSize: 11.5, color: "#a6a6a6" }}>{t.mkHint}</span>
             </div>
-            <div style={{ marginTop: 12, display: "flex", gap: 12, alignItems: "center" }}>
+            <div style={{ marginTop: 12, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
               <button onClick={analyze} disabled={!spec.trim()} style={{ padding: "10px 26px", borderRadius: 10, cursor: spec.trim() ? "pointer" : "default", border: "none", fontWeight: 800, fontSize: 14.5, color: "#fff", background: "linear-gradient(135deg,#31adee,#9cc7f3)", opacity: spec.trim() ? 1 : 0.5, boxShadow: "0 6px 16px rgba(49,173,238,.35)" }}>⚡ {t.run}</button>
+              {noMarketMsg && <span style={{ fontSize: 12.5, color: "#b5442f", fontWeight: 600 }}>{t.noMarket}</span>}
             </div>
           </>)}
         </section>
@@ -983,6 +1504,12 @@ export default function KBv2() {
 
         {res && (
           <>
+            <div className="noprint" style={{ marginBottom: 10, fontSize: 13, color: "#3a4556", fontWeight: 600 }}>
+              {t.scopeLine.replace("{m}", res.markets.map((r) => RN[r][lang === "zh" ? "zh" : "en"]).join(lang === "zh" ? "、" : ", "))}
+              {res.marketsAuto ? (lang === "zh" ? t.scopeAuto : " " + t.scopeAuto) : ""}
+            </div>
+            {stale && <div className="noprint" style={{ marginBottom: 10, fontSize: 12.5, color: "#b5442f", background: "#fdf1ec", border: "1px solid #ecc4b8", borderRadius: 8, padding: "8px 12px", fontWeight: 600 }}>{t.staleNotice}</div>}
+            {res.finds.length === 0 && <div className="noprint" style={{ marginBottom: 10, fontSize: 13, color: "#a0522d", background: "#fff8f0", border: "1px solid #f0d2b0", borderRadius: 8, padding: "10px 12px", fontWeight: 600 }}>{t.noResult}</div>}
             <div className="noprint" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
               {([["ov", t.tabOv], ["mod", t.tabMod], ["req", t.tabReq], ["rem", t.tabRem], ["road", t.tabRoad], ["rep", t.tabRep]] as [string, string][]).map(([k, l]) => (
                 <button key={k} onClick={() => setTab(k)} style={{ padding: "7px 16px", borderRadius: 999, cursor: "pointer", fontSize: 13, fontWeight: 700, border: tab === k ? "1.5px solid #31adee" : "1px solid #dbe4ee", background: tab === k ? "#e9f6fd" : "#fff", color: tab === k ? "#1479b8" : "#737373" }}>{l}</button>
@@ -1071,7 +1598,7 @@ export default function KBv2() {
                           <b style={{ fontSize: 13 }}>{lang === "zh" ? f.req.tz : f.req.te}</b>
                           <button onClick={() => goReq(f.req.id)} style={{ ...chip(false), marginLeft: "auto", background: "#e9f6fd", color: "#1479b8", borderColor: "#bcdcf0" }}>{t.openReq} ›</button>
                         </div>
-                        <div style={{ fontSize: 12.5, color: "#4a5568" }}><b>{t.modClause}：</b>{f.req.cs}</div>
+                        <div style={{ fontSize: 12.5, color: "#4a5568" }}><b>{t.modClause}：</b>{f.req.sc}</div>
                         <div style={{ fontSize: 12.5, color: "#4a5568", marginTop: 3 }}><b>{t.colChk}：</b>{CHK[f.req.id] ? (lang === "zh" ? CHK[f.req.id].z : CHK[f.req.id].e) : "—"}</div>
                         <div style={{ fontSize: 12.5, color: "#4a5568", marginTop: 3 }}><b>{t.colEv}：</b>{lang === "zh" ? f.req.ez : f.req.ee}</div>
                         <div style={{ fontSize: 12, marginTop: 4, display: "flex", flexWrap: "wrap", gap: 6 }}>{f.req.rm.map((id) => { const r = REMED.find((x) => x.id === id)!; return <button key={id} onClick={() => goRem(id)} style={{ ...chip(false), background: "#eefaf4", color: "#0f766e", borderColor: "#bfe3d0", fontSize: 11.5 }}>{r.id} {lang === "zh" ? r.tz : r.te} ›</button>; })}</div>
@@ -1086,7 +1613,7 @@ export default function KBv2() {
                 <div key={rg} style={{ marginBottom: 16 }}>
                   <div style={{ fontWeight: 800, fontSize: 13.5, color: "#1479b8", borderBottom: "2px solid #dbe4ee", padding: "6px 2px" }}>{RN[rg][lang === "zh" ? "zh" : "en"]} · {fs.length}</div>
                   {fs.map((f) => (
-                    <details key={f.req.id} style={{ borderBottom: "1px solid #eef2f7" }}>
+                    <details key={f.req.id} id={"req-" + f.req.id} data-jump-marked={markedReq === f.req.id ? "true" : undefined} style={{ borderBottom: "1px solid #eef2f7", scrollMarginTop: 12, ...(markedReq === f.req.id ? { outline: "3px solid #e07a1f", outlineOffset: 2, background: "#fff6e6", borderRadius: 8 } : {}) }}>
                       <summary style={{ cursor: "pointer", display: "flex", gap: 8, alignItems: "center", padding: "7px 2px", listStyle: "none" }}>
                         <Sev s={f.sev} t={t} /><Ty ty={f.req.ty} t={t} />
                         <span style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: 11, color: "#a6a6a6" }}>{f.req.id}</span>
@@ -1098,7 +1625,7 @@ export default function KBv2() {
                         <div><b style={{ fontSize: 12.5 }}>{t.colRem}：</b>{f.req.rm.map((id) => { const r = REMED.find((x) => x.id === id)!; return <button key={id} onClick={() => goRem(id)} style={{ display: "inline-block", background: "#eefaf4", border: "1px solid #bfe3d0", color: "#0f766e", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, marginRight: 6, cursor: "pointer" }}>{r.id} {lang === "zh" ? r.tz : r.te} ›</button>; })}</div>
                         <div style={{ fontSize: 12.5 }}><b>{t.colEv}：</b>{lang === "zh" ? f.req.ez : f.req.ee}</div>
                         <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: 11, color: "#a6a6a6" }}>{t.colSrc}：{f.req.sc}</div>
-                        <div style={{ background: "#f2f7fc", border: "1px solid #dbe4ee", borderRadius: 8, padding: "7px 10px", fontSize: 12.5 }}><b>{t.modClause}：</b>{f.req.cs}{CHK[f.req.id] ? <span style={{ display: "block", marginTop: 3 }}><b>{t.colChk}：</b>{lang === "zh" ? CHK[f.req.id].z : CHK[f.req.id].e}</span> : null}</div>
+                        <div style={{ background: "#f2f7fc", border: "1px solid #dbe4ee", borderRadius: 8, padding: "7px 10px", fontSize: 12.5 }}><b>{t.modClause}：</b>{f.req.sc}{CHK[f.req.id] ? <span style={{ display: "block", marginTop: 3 }}><b>{t.colChk}：</b>{lang === "zh" ? CHK[f.req.id].z : CHK[f.req.id].e}</span> : null}</div>
                         {f.req.rm.some((id) => RDEEP[id]) && (
                           <details style={{ background: "#f7fafd", border: "1px solid #dbe4ee", borderRadius: 8, padding: "6px 10px" }}>
                             <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 12.5, color: "#1479b8" }}>{t.deepLabel}</summary>
@@ -1190,7 +1717,7 @@ export default function KBv2() {
               const nm = zh ? spec.match(/產品名稱：(.+)/) : spec.match(/Product: (.+)/);
               const prod = nm ? nm[1].trim() : (zh ? "未命名產品" : "Untitled product");
               const rems = REMED.filter((r) => res.finds.some((f) => f.req.rm.includes(r.id)));
-              const reqLinks = (rmIds: string[]): [string, string][] => { const out: [string, string][] = []; const seen = new Set<string>(); rmIds.forEach((id) => { const d = RDEEP[id]; if (!d) return; d.tp.forEach((p) => { if (p[1] && !seen.has(p[1])) { seen.add(p[1]); out.push(p); } }); d.os.forEach((o) => { if (o[1] && !seen.has(o[1])) { seen.add(o[1]); out.push([o[0], o[1]]); } }); }); return out; };
+              const reqLinks = (rmIds: string[]): [string, string][] => { const out: [string, string][] = []; const seen = new Set<string>(); rmIds.forEach((id) => { const d = RDEEP[id]; if (!d) return; d.tp.forEach((p) => { if (p[1] && !seen.has(p[1])) { seen.add(p[1]); out.push(p); } }); d.os.forEach((o) => { if (o[1] && !seen.has(o[1])) { seen.add(o[1]); out.push([o[0], o[2]]); } }); }); return out; };
               const linkBlock = (ls: [string, string][]) => (
                 <div className="reflnk" style={{ marginTop: 4, padding: "4px 10px", borderLeft: "3px solid #9cc7f3", background: "#f5f8fd", borderRadius: 4 }}>
                   <div style={{ fontSize: 10.5, fontWeight: 800, color: "#1479b8", marginBottom: 2 }}>🔗 {t.refLinks}</div>
@@ -1202,7 +1729,7 @@ export default function KBv2() {
                   <button onClick={() => window.print()} className="noprint" style={{ padding: "8px 18px", borderRadius: 999, cursor: "pointer", border: "1px solid #bcdcf0", background: "#e9f6fd", color: "#1479b8", fontWeight: 700, fontSize: 13, marginBottom: 16 }}>🖨️ {t.printBtn}</button>
                   <button onClick={() => setPdfLinks(true)} className="noprint" style={{ padding: "8px 18px", borderRadius: 999, cursor: "pointer", border: "1px solid #bcdcf0", background: "#fff", color: "#1479b8", fontWeight: 700, fontSize: 13, marginBottom: 16, marginLeft: 10 }}>🔗 {t.pdfLinksBtn}</button>
                   <h2 style={{ fontSize: 19, fontWeight: 800, margin: "0 0 6px" }}>{t.repTitle}</h2>
-                  <div style={{ fontSize: 12.5, color: "#737373", marginBottom: 12 }}>{prod} ｜ {t.mkTitle}：{markets.map((r) => RN[r][zh ? "zh" : "en"]).join(zh ? "、" : ", ")} ｜ {t.usTitle}：{users.map((u) => t.usersT[u]).join(zh ? "、" : ", ")} ｜ {new Date().toLocaleDateString(zh ? "zh-HK" : "en-GB")}</div>
+                  <div style={{ fontSize: 12.5, color: "#737373", marginBottom: 12 }}>{prod} ｜ {t.mkTitle}：{res.markets.map((r) => RN[r][zh ? "zh" : "en"]).join(zh ? "、" : ", ")} ｜ {t.usTitle}：{res.users.map((u) => t.usersT[u]).join(zh ? "、" : ", ")} ｜ {new Date().toLocaleDateString(zh ? "zh-HK" : "en-GB")}</div>
                   <div style={{ fontSize: 12, color: "#b5442f", border: "1px solid #ecc4b8", background: "#fdf1ec", borderRadius: 8, padding: "7px 10px", marginBottom: 18 }}>⚠️ {t.repDisc}</div>
                   <h3 style={{ fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>{t.repS1}</h3>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, marginBottom: 20 }}>
@@ -1223,7 +1750,7 @@ export default function KBv2() {
                       {fs.map((f) => (
                         <div key={f.req.id} style={{ marginBottom: 10 }}>
                           <div style={{ fontSize: 12.5, fontWeight: 800 }}>{f.req.id}　{zh ? f.req.tz : f.req.te}　<span style={{ fontWeight: 700, color: f.sev === 3 ? "#b5442f" : f.sev === 2 ? "#b7791f" : "#1479b8" }}>{t.sevF[f.sev]}</span><span style={{ fontWeight: 600, color: "#737373" }}>　{t.ty[f.req.ty]}</span></div>
-                          <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.modClause}：</b>{f.req.cs}</div>
+                          <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.modClause}：</b>{f.req.sc}</div>
                           <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.colChk}：</b>{CHK[f.req.id] ? (zh ? CHK[f.req.id].z : CHK[f.req.id].e) : "—"}</div>
                           <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.colWhy}：</b>{zh ? f.wz : f.we}</div>
                           <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.colRisk}：</b>{zh ? f.req.rz : f.req.re}</div>
@@ -1245,7 +1772,7 @@ export default function KBv2() {
                         <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.rdSpec}：</b>{zh ? d.sp : d.spe}</div>
                         <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.rdTpl}：</b>{d.tp.map((p) => p[0]).join(zh ? "；" : "; ")}</div>
                         {d.os.length > 0 && <div style={{ fontSize: 12, color: "#4a5568" }}><b>{t.rdOss}：</b>{d.os.map((o) => `${o[0]} (${o[2]})`).join(zh ? "；" : "; ")}</div>}
-                        {pdfLinks && d && (() => { const ls: [string, string][] = d.tp.filter((p) => p[1]); d.os.forEach((o) => { if (o[1] && !ls.some((p) => p[1] === o[1])) ls.push([o[0], o[1]]); }); return ls.length ? linkBlock(ls) : null; })()}
+                        {pdfLinks && d && (() => { const ls: [string, string][] = d.tp.filter((p) => p[1]); d.os.forEach((o) => { if (o[1] && !ls.some((p) => p[1] === o[1])) ls.push([o[0], o[2]]); }); return ls.length ? linkBlock(ls) : null; })()}
                         <div style={{ fontSize: 12, color: "#a6a6a6" }}>{t.relReqs}：{res.finds.filter((f) => f.req.rm.includes(r.id)).map((f) => f.req.id).join(", ")}</div>
                       </>)}
                     </div>
@@ -1266,6 +1793,7 @@ export default function KBv2() {
       </main>
       <footer className="noprint" style={{ textAlign: "center", color: "#a6a6a6", fontSize: 12, padding: "0 20px 26px", lineHeight: 1.8 }}>
         <div>{t.foot}</div>
+        <div>{lang === "zh" ? "版本 " : "Version "}{t.badge}</div>
         <button onClick={() => setDiscOpen(true)} style={{ background: "none", border: "none", color: "#1479b8", textDecoration: "underline", cursor: "pointer", padding: 0, font: "inherit", marginTop: 2 }}>{t.discLink}</button>
       </footer>
       {discOpen && (
