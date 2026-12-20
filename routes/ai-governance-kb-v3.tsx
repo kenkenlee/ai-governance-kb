@@ -334,9 +334,12 @@ interface Analysis {
   byMod: Record<string, Finding[]>;
   road: { d30: string[]; d60: string[]; d90: string[] };
   stats: { m: number; r: number; h: number; med: number; l: number; rem: number; adv: number };
+  markets: Region[];
+  users: UserG[];
+  marketsAuto: boolean;
 }
 
-function analyzeSpec(spec: string, markets: Region[], users: UserG[]): Analysis {
+function analyzeSpec(spec: string, markets: Region[], users: UserG[], marketsAuto = false): Analysis {
   const low = spec.toLowerCase();
   const det = MODULES.map((m) => {
     const hits: string[] = [];
@@ -347,6 +350,7 @@ function analyzeSpec(spec: string, markets: Region[], users: UserG[]): Analysis 
   const modTags = Array.from(new Set(det.flatMap((d) => d.m.g)));
   const finds: Finding[] = [];
   for (const q of CATALOGUE) {
+    if (q.r !== "GL" && !markets.includes(q.r)) continue;
     if (q.tm && !q.tm.some((x) => markets.includes(x))) continue;
     if (q.tu === "children" && !users.includes("children")) continue;
     const comps = q.md ? modIds.filter((id) => q.md!.includes(id)) : [];
@@ -371,7 +375,7 @@ function analyzeSpec(spec: string, markets: Region[], users: UserG[]): Analysis 
     d90: remIds(1).map(remName).concat(det.some((d) => d.m.c === "hw") ? [remName("R16")] : []),
   };
   const stats = { m: det.length, r: finds.length, h: finds.filter((f) => f.sev === 3).length, med: finds.filter((f) => f.sev === 2).length, l: finds.filter((f) => f.sev === 1).length, rem: new Set(finds.flatMap((f) => f.req.rm)).size, adv: finds.filter((f) => f.req.ty === "advice").length };
-  return { mods: det, finds, byMod, road, stats };
+  return { mods: det, finds, byMod, road, stats, markets: [...markets], users: [...users], marketsAuto };
 }
 
 
@@ -721,7 +725,7 @@ const T = {
     advDesc: "以下事項涉及分類判斷或個案事實，建議由法律／合規專業人士確認。",
     noMod: "未偵測到已知模組——請檢查規格用語，或調整市場／用戶設定。",
     needSpec: "請先輸入產品規格，或載入內建示範產品。",
-    detNote: "已自動偵測——", colComp: "涉及模組", colRisk: "不處理的風險", colRem: "整改", colEv: "所需證據", colSrc: "來源",
+    detNote: "已自動偵測——", scopeLine: "本次分析的目標市場：{m}（另含通用／國際項目）", scopeAuto: "（從規格文字自動偵測）", noMarket: "請至少選擇一個目標市場；規格文字中未偵測到目標市場。", staleNotice: "目標市場／用戶設定已更改，請重新執行合規分析以更新結果。", noResult: "所選目標市場沒有適用要求。請檢查規格用語或調整目標市場。", colComp: "涉及模組", colRisk: "不處理的風險", colRem: "整改", colEv: "所需證據", colSrc: "來源",
     modReqs: "項適用要求", modData: "處理資料", modKw: "偵測詞", relReqs: "對應要求",
     road1: "首30天（先處理高風險）", road2: "31–60天（中風險）", road3: "61–90天（低風險／認證）", roadEmpty: "此等級暫無事項。", deepLabel: "深一度詳情（解說／行動／工具／參考）", deepX: "詳細解說", deepA: "建議行動", deepT: "工具及範本", deepR: "參考依據",
     exportJ: "匯出 JSON 報告", exportC: "匯出 CSV 清單",
@@ -757,7 +761,7 @@ const T = {
     advDesc: "These involve classification judgement or case facts — have legal/compliance professionals confirm.",
     noMod: "No known modules detected — check the spec wording, or adjust markets/users.",
     needSpec: "Enter a product spec first, or load a built-in sample.",
-    detNote: "Auto-detected — ", colComp: "Components", colRisk: "Risk if ignored", colRem: "Remediation", colEv: "Evidence needed", colSrc: "Source",
+    detNote: "Auto-detected — ", scopeLine: "Target markets analysed: {m} (plus Global items)", scopeAuto: "(auto-detected from spec text)", noMarket: "Select at least one target market; none was detected in the spec text.", staleNotice: "Target markets/users changed. Run the compliance analysis again to update results.", noResult: "No applicable requirements for the selected target markets. Check the spec wording or adjust the target markets.", colComp: "Components", colRisk: "Risk if ignored", colRem: "Remediation", colEv: "Evidence needed", colSrc: "Source",
     modReqs: " applicable requirements", modData: "Data handled", modKw: "Detected via", relReqs: "Maps to requirements",
     road1: "First 30 days (high risk first)", road2: "Days 31–60 (medium risk)", road3: "Days 61–90 (low risk / certification)", roadEmpty: "Nothing at this level.", deepLabel: "Deep dive (explanation / actions / tools / references)", deepX: "Detailed explanation", deepA: "Recommended actions", deepT: "Tools & templates", deepR: "References",
     exportJ: "Export JSON report", exportC: "Export CSV list",
@@ -817,6 +821,8 @@ export default function KBv2() {
   const [users, setUsers] = useState<UserG[]>(["general"]);
   const [usersTouched, setUT] = useState(false);
   const [res, setRes] = useState<Analysis | null>(null);
+  const [noMarketMsg, setNoMarketMsg] = useState(false);
+  const [stale, setStale] = useState(false);
   const [tab, setTab] = useState("ov");
   const [mode, setMode] = useState<"spec" | "scen">("spec");
   const [discOpen, setDiscOpen] = useState(false);
@@ -834,24 +840,27 @@ export default function KBv2() {
   };
   const loadSample = (id: string) => {
     const s = SAMPLES.find((x) => x.id === id)!;
-    setMode("spec"); setSpec(lang === "zh" ? s.sz : s.se); setMarkets(s.markets); setUsers(s.users); setUT(true); setRes(null);
+    setMode("spec"); setSpec(lang === "zh" ? s.sz : s.se); setMarkets(s.markets); setUsers(s.users); setUT(true); setRes(null); setNoMarketMsg(false); setStale(false);
   };
-  const toggleM = (r: Region) => setMarkets(markets.includes(r) ? markets.filter((x) => x !== r) : [...markets, r]);
-  const toggleU = (u: UserG) => { setUT(true); setUsers(users.includes(u) ? (users.length > 1 ? users.filter((x) => x !== u) : users) : [...users, u]); };
+  const toggleM = (r: Region) => { setMarkets(markets.includes(r) ? markets.filter((x) => x !== r) : [...markets, r]); if (res) setStale(true); };
+  const toggleU = (u: UserG) => { setUT(true); setUsers(users.includes(u) ? (users.length > 1 ? users.filter((x) => x !== u) : users) : [...users, u]); if (res) setStale(true); };
   const analyzeText = (txt: string) => {
     if (!txt.trim()) return;
-    const dm = markets.length ? markets : detectMarkets(txt);
+    const selected = markets.length > 0;
+    const dm = selected ? markets : detectMarkets(txt);
     const du = usersTouched ? users : detectUsers(txt);
+    if (!dm.length) { setNoMarketMsg(true); return; }
+    setNoMarketMsg(false); setStale(false);
     setMarkets(dm); setUsers(du); setUT(true);
     setSelMod(null); setSelRem(null);
-    setRes(analyzeSpec(txt, dm, du)); setTab("ov");
+    setRes(analyzeSpec(txt, dm, du, !selected)); setTab("ov");
   };
   const analyze = () => analyzeText(spec);
   const toggleF = (id: string) => setFns(fns.includes(id) ? fns.filter((x) => x !== id) : [...fns, id]);
   const loadScenario = (id: string) => {
     const p = PTYPES.find((x) => x.id === id); if (!p) return;
     setPtype(id); setPname(lang === "zh" ? p.dn : p.dne); setFns([...p.fnn]);
-    setMarkets([...p.mk]); setUsers([...p.us]); setUT(true); setRes(null); setTab("ov");
+    setMarkets([...p.mk]); setUsers([...p.us]); setUT(true); setRes(null); setNoMarketMsg(false); setStale(false); setTab("ov");
   };
   const applyType = (id: string) => {
     const p = PTYPES.find((x) => x.id === id); if (!p) return;
@@ -875,7 +884,7 @@ export default function KBv2() {
     const b = new Blob([data], { type: mime }); const u = URL.createObjectURL(b);
     const a = document.createElement("a"); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
   };
-  const exportJson = () => { if (!res) return; dl(`kb-v2-${tsn()}.json`, "application/json", JSON.stringify({ generatedAt: new Date().toISOString(), lang, markets, users, modules: res.mods.map((d) => ({ id: d.m.id, zh: d.m.tz, en: d.m.te, cat: d.m.c, hits: d.hits })), findings: res.finds.map((f) => ({ id: f.req.id, region: f.req.r, type: f.req.ty, severity: f.sev, comps: f.comps, titleZh: f.req.tz, titleEn: f.req.te, whyZh: f.wz, whyEn: f.we, riskZh: f.req.rz, riskEn: f.req.re, remediation: f.req.rm, evidenceZh: f.req.ez, evidenceEn: f.req.ee, source: f.req.sc })), roadmap: res.road }, null, 2)); };
+  const exportJson = () => { if (!res) return; dl(`kb-v2-${tsn()}.json`, "application/json", JSON.stringify({ generatedAt: new Date().toISOString(), lang, markets: res.markets, users: res.users, modules: res.mods.map((d) => ({ id: d.m.id, zh: d.m.tz, en: d.m.te, cat: d.m.c, hits: d.hits })), findings: res.finds.map((f) => ({ id: f.req.id, region: f.req.r, type: f.req.ty, severity: f.sev, comps: f.comps, titleZh: f.req.tz, titleEn: f.req.te, whyZh: f.wz, whyEn: f.we, riskZh: f.req.rz, riskEn: f.req.re, remediation: f.req.rm, evidenceZh: f.req.ez, evidenceEn: f.req.ee, source: f.req.sc })), roadmap: res.road }, null, 2)); };
   const exportCsv = () => { if (!res) return; const zh = lang === "zh"; const head = zh ? ["要求編號", "地區", "類別", "風險", "涉及模組", "要求", "風險說明", "整改", "來源"] : ["Req ID", "Region", "Type", "Severity", "Components", "Requirement", "Risk", "Remediation", "Source"]; const rows = res.finds.map((f) => [f.req.id, RN[f.req.r][zh ? "zh" : "en"], t.ty[f.req.ty], t.sevF[f.sev], f.comps.join(" "), zh ? f.req.tz : f.req.te, zh ? f.req.rz : f.req.re, f.req.rm.join(" "), f.req.sc].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(",")); dl(`kb-v2-${tsn()}.csv`, "text/csv", "\uFEFF" + [head.join(","), ...rows].join("\n")); };
 
   const chip = (on: boolean) => ({ padding: "4px 12px", borderRadius: 999, cursor: "pointer", fontSize: 12.5, fontWeight: 600, border: on ? "none" : "1px solid #c9d6e2", background: on ? "#1479b8" : "#fff", color: on ? "#fff" : "#737373" });
@@ -955,6 +964,7 @@ export default function KBv2() {
               <div style={{ borderTop: "1px dashed #c9d6e2", marginTop: 18, paddingTop: 16, display: "flex", alignItems: "center", gap: 14 }}>
                 <button onClick={runScenario} disabled={fns.length === 0} style={{ padding: "10px 26px", borderRadius: 10, cursor: fns.length ? "pointer" : "default", border: "none", fontWeight: 800, fontSize: 14.5, color: "#fff", background: "linear-gradient(135deg,#31adee,#9cc7f3)", opacity: fns.length ? 1 : 0.5, boxShadow: "0 6px 16px rgba(49,173,238,.35)" }}>⚡ {t.run}</button>
                 {fns.length === 0 && <span style={{ fontSize: 12.5, color: "#a0522d" }}>{t.needFns}</span>}
+                {noMarketMsg && <span style={{ fontSize: 12.5, color: "#b5442f", fontWeight: 600 }}>{t.noMarket}</span>}
               </div>
             </div>
           )}
@@ -964,7 +974,7 @@ export default function KBv2() {
               <label style={{ ...chip(false), display: "inline-flex", alignItems: "center", gap: 6 }}>📁 {t.upload}<input type="file" accept=".txt,.md,.json,.csv" style={{ display: "none" }} onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) { const r = new FileReader(); r.onload = () => { setSpec(String(r.result)); setRes(null); }; r.readAsText(f); } }} /></label>
               <span style={{ fontSize: 12.5, color: "#a6a6a6" }}>{t.samples}</span>
               {SAMPLES.map((s) => <button key={s.id} onClick={() => loadSample(s.id)} style={{ ...chip(false), background: "#e9f6fd", color: "#1479b8", borderColor: "#bcdcf0" }}>{s.icon} {lang === "zh" ? s.mz : s.me}</button>)}
-              <button onClick={() => { setSpec(""); setRes(null); }} style={chip(false)}>{t.clear}</button>
+              <button onClick={() => { setSpec(""); setRes(null); setNoMarketMsg(false); setStale(false); }} style={chip(false)}>{t.clear}</button>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", margin: "10px 0 2px" }}>
               <b style={{ fontSize: 12.5 }}>{t.mkTitle}</b>
@@ -973,8 +983,9 @@ export default function KBv2() {
               {(["general", "children"] as UserG[]).map((u) => <button key={u} onClick={() => toggleU(u)} style={chip(users.includes(u))}>{t.usersT[u]}</button>)}
               <span style={{ fontSize: 11.5, color: "#a6a6a6" }}>{t.mkHint}</span>
             </div>
-            <div style={{ marginTop: 12, display: "flex", gap: 12, alignItems: "center" }}>
+            <div style={{ marginTop: 12, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
               <button onClick={analyze} disabled={!spec.trim()} style={{ padding: "10px 26px", borderRadius: 10, cursor: spec.trim() ? "pointer" : "default", border: "none", fontWeight: 800, fontSize: 14.5, color: "#fff", background: "linear-gradient(135deg,#31adee,#9cc7f3)", opacity: spec.trim() ? 1 : 0.5, boxShadow: "0 6px 16px rgba(49,173,238,.35)" }}>⚡ {t.run}</button>
+              {noMarketMsg && <span style={{ fontSize: 12.5, color: "#b5442f", fontWeight: 600 }}>{t.noMarket}</span>}
             </div>
           </>)}
         </section>
@@ -983,6 +994,12 @@ export default function KBv2() {
 
         {res && (
           <>
+            <div className="noprint" style={{ marginBottom: 10, fontSize: 13, color: "#3a4556", fontWeight: 600 }}>
+              {t.scopeLine.replace("{m}", res.markets.map((r) => RN[r][lang === "zh" ? "zh" : "en"]).join(lang === "zh" ? "、" : ", "))}
+              {res.marketsAuto ? (lang === "zh" ? t.scopeAuto : " " + t.scopeAuto) : ""}
+            </div>
+            {stale && <div className="noprint" style={{ marginBottom: 10, fontSize: 12.5, color: "#b5442f", background: "#fdf1ec", border: "1px solid #ecc4b8", borderRadius: 8, padding: "8px 12px", fontWeight: 600 }}>{t.staleNotice}</div>}
+            {res.finds.length === 0 && <div className="noprint" style={{ marginBottom: 10, fontSize: 13, color: "#a0522d", background: "#fff8f0", border: "1px solid #f0d2b0", borderRadius: 8, padding: "10px 12px", fontWeight: 600 }}>{t.noResult}</div>}
             <div className="noprint" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
               {([["ov", t.tabOv], ["mod", t.tabMod], ["req", t.tabReq], ["rem", t.tabRem], ["road", t.tabRoad], ["rep", t.tabRep]] as [string, string][]).map(([k, l]) => (
                 <button key={k} onClick={() => setTab(k)} style={{ padding: "7px 16px", borderRadius: 999, cursor: "pointer", fontSize: 13, fontWeight: 700, border: tab === k ? "1.5px solid #31adee" : "1px solid #dbe4ee", background: tab === k ? "#e9f6fd" : "#fff", color: tab === k ? "#1479b8" : "#737373" }}>{l}</button>
@@ -1202,7 +1219,7 @@ export default function KBv2() {
                   <button onClick={() => window.print()} className="noprint" style={{ padding: "8px 18px", borderRadius: 999, cursor: "pointer", border: "1px solid #bcdcf0", background: "#e9f6fd", color: "#1479b8", fontWeight: 700, fontSize: 13, marginBottom: 16 }}>🖨️ {t.printBtn}</button>
                   <button onClick={() => setPdfLinks(true)} className="noprint" style={{ padding: "8px 18px", borderRadius: 999, cursor: "pointer", border: "1px solid #bcdcf0", background: "#fff", color: "#1479b8", fontWeight: 700, fontSize: 13, marginBottom: 16, marginLeft: 10 }}>🔗 {t.pdfLinksBtn}</button>
                   <h2 style={{ fontSize: 19, fontWeight: 800, margin: "0 0 6px" }}>{t.repTitle}</h2>
-                  <div style={{ fontSize: 12.5, color: "#737373", marginBottom: 12 }}>{prod} ｜ {t.mkTitle}：{markets.map((r) => RN[r][zh ? "zh" : "en"]).join(zh ? "、" : ", ")} ｜ {t.usTitle}：{users.map((u) => t.usersT[u]).join(zh ? "、" : ", ")} ｜ {new Date().toLocaleDateString(zh ? "zh-HK" : "en-GB")}</div>
+                  <div style={{ fontSize: 12.5, color: "#737373", marginBottom: 12 }}>{prod} ｜ {t.mkTitle}：{res.markets.map((r) => RN[r][zh ? "zh" : "en"]).join(zh ? "、" : ", ")} ｜ {t.usTitle}：{res.users.map((u) => t.usersT[u]).join(zh ? "、" : ", ")} ｜ {new Date().toLocaleDateString(zh ? "zh-HK" : "en-GB")}</div>
                   <div style={{ fontSize: 12, color: "#b5442f", border: "1px solid #ecc4b8", background: "#fdf1ec", borderRadius: 8, padding: "7px 10px", marginBottom: 18 }}>⚠️ {t.repDisc}</div>
                   <h3 style={{ fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>{t.repS1}</h3>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, marginBottom: 20 }}>
