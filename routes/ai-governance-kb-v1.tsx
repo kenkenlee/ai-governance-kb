@@ -577,6 +577,7 @@ export default function AIKnowledgeBaseDemo() {
   return (
     <div style={{ background: "#f5f8fd", minHeight: "100vh", color: "#3a4556", fontFamily: "'Noto Sans TC', sans-serif" }}>
       <style>{`
+[data-zo-built-on-badge]{display:none!important}
         @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
         @keyframes kbFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         .kb-anim { animation: kbFade .5s ease both; }
