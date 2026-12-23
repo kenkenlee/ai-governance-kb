@@ -1413,7 +1413,6 @@ export default function KBv2() {
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 12 }}>
           <div style={{ background: "#fff", borderRadius: 12, padding: "6px 12px", display: "flex", alignItems: "center", gap: 10, boxShadow: "0 4px 14px rgba(22,36,58,.18)" }}>
             <img src="/images/logo-hkpc.png" alt="HKPC" style={{ height: 34 }} />
-            <img src="/images/logo-ipra.png" alt="iProA" style={{ height: 34 }} />
           </div>
           {(["zh", "en"] as Lang[]).map((l) => (
             <button key={l} onClick={() => swapLang(l)} style={{ padding: "5px 14px", borderRadius: 999, cursor: "pointer", fontSize: 13, border: "none", fontWeight: 700, background: lang === l ? "linear-gradient(135deg,#31adee,#9cc7f3)" : "rgba(255,255,255,.12)", color: lang === l ? "#10243a" : "#dbe4ee" }}>{l === "zh" ? "中文" : "EN"}</button>
